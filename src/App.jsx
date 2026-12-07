@@ -181,8 +181,22 @@ function SectionLabel({ number, children }) {
   );
 }
 
-function App() {
+const SunIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="icon-svg">
+    <circle cx="10" cy="10" r="3.4" />
+    <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1" />
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="icon-svg">
+    <path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" />
+  </svg>
+);
+
+function App({ themeMode = "light", onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const isDark = themeMode === "dark";
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -260,6 +274,16 @@ function App() {
             <span className="brand-mark">K<span>.</span></span>
             <span className="brand-name">KRISHNA KUMAR</span>
           </a>
+          <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            title={isDark ? "Light mode" : "Dark mode"}
+            onClick={onToggleTheme}
+          >
+            {isDark ? <SunIcon /> : <MoonIcon />}
+          </button>
           <button
             type="button"
             className="menu-toggle"
@@ -285,6 +309,7 @@ function App() {
             >
               Resume <ArrowIcon diagonal />
             </Button>
+          </div>
           </div>
         </nav>
       </header>
@@ -373,7 +398,7 @@ function App() {
                     >
                       <span className="skill-orbit-logo">
                         <img
-                          src={`https://cdn.simpleicons.org/${skill.icon}/${skill.color}`}
+                          src={`https://cdn.simpleicons.org/${skill.icon}/${isDark && skill.color === "000000" ? "ECEBE5" : skill.color}`}
                           alt=""
                           loading="lazy"
                         />

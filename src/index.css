@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 86px; }
-body { margin: 0; min-width: 320px; background: var(--paper); }
+body { margin: 0; min-width: 320px; color: var(--ink); background: var(--paper); transition: background-color .3s ease, color .3s ease; }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { color: #fffaf6; background: var(--accent); }
@@ -43,6 +43,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .icon-svg { width: 16px; height: 16px; flex: 0 0 auto; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .nav-resume .icon-svg { width: 13px; height: 13px; }
 .menu-toggle { display: none; }
+.nav-actions { display: flex; align-items: center; gap: 22px; }
+.nav-actions .nav-links { order: -1; }
+.theme-toggle { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 10px; color: var(--ink); background: var(--paper); box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light); cursor: pointer; transition: color .2s ease, transform .2s ease; }
+.theme-toggle:hover { color: var(--accent); transform: translateY(-1px); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .icon-svg { width: 17px; height: 17px; }
 
 .hero-section { position: relative; display: grid; min-height: 650px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 36px; padding-top: 62px; padding-bottom: 94px; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 18px; }
@@ -173,6 +179,68 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .back-top { color: #6b6e66; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(-2deg); } }
 
+/* Dark theme */
+[data-theme="dark"] {
+  color: #ecebe5;
+  background: #181a17;
+  --paper: #181a17;
+  --ink: #ecebe5;
+  --muted: #9da096;
+  --line: #34372f;
+  --accent: #e07a5a;
+  --shadow-light: #22251f;
+  --shadow-dark: #0d0e0c;
+}
+[data-theme="dark"] .site-header { background: rgb(24 26 23 / 90%); border-bottom-color: rgb(236 235 229 / 8%); }
+[data-theme="dark"] .nav-links > a:not(.MuiButton-root) { color: #b4b7ad; }
+[data-theme="dark"] .nav-links > a:not(.MuiButton-root):hover { color: var(--accent); }
+[data-theme="dark"] .nav-resume.MuiButton-root { border-color: #4a4d44; }
+[data-theme="dark"] .availability,
+[data-theme="dark"] .hero-description,
+[data-theme="dark"] .hero-socials,
+[data-theme="dark"] .about-copy p,
+[data-theme="dark"] .project-info p,
+[data-theme="dark"] .skills-intro p,
+[data-theme="dark"] .experience-intro > p,
+[data-theme="dark"] .contact-copy > p,
+[data-theme="dark"] .floating-note { color: #a9aca2; }
+[data-theme="dark"] .social-divider,
+[data-theme="dark"] .section-rule { background: #484b43; }
+[data-theme="dark"] .skill-orbit-item { border-color: #2c2f29; }
+[data-theme="dark"] .hero-index,
+[data-theme="dark"] .section-label,
+[data-theme="dark"] .stat-block > span,
+[data-theme="dark"] .stat-note,
+[data-theme="dark"] .project-number,
+[data-theme="dark"] .skill-index,
+[data-theme="dark"] .timeline-date,
+[data-theme="dark"] .timeline-place,
+[data-theme="dark"] .footer-wrap > span,
+[data-theme="dark"] .back-top,
+[data-theme="dark"] .contact-stamp { color: #8f9288; }
+[data-theme="dark"] .about-section,
+[data-theme="dark"] .skills-section { background: #1f221e; }
+[data-theme="dark"] .inline-link { border-bottom-color: #8a5544; }
+[data-theme="dark"] .stats-row { border-top-color: #34372f; }
+[data-theme="dark"] .project-card:hover { box-shadow: 13px 16px 27px #0b0c0a, -8px -8px 18px var(--shadow-light); }
+[data-theme="dark"] .project-art { background: #2a2522; }
+[data-theme="dark"] .project-card.blue .project-art { background: #22282a; }
+[data-theme="dark"] .project-card.gold .project-art { background: #2b2820; }
+[data-theme="dark"] .project-card.sage .project-art { background: #232920; }
+[data-theme="dark"] .project-tags .MuiChip-root { border-color: #3d4038; color: #b0b3a9; }
+[data-theme="dark"] .skill-spark { color: #5a5d55; }
+[data-theme="dark"] .education-card > span:not(.caption-eyebrow) { color: #a3a69c; }
+[data-theme="dark"] .timeline::before { background: #3a3d35; }
+[data-theme="dark"] .timeline-dot { border-color: #4d5047; }
+[data-theme="dark"] .timeline-dot.current { border-color: var(--accent); }
+[data-theme="dark"] .timeline-content strong { color: #c2c5ba; }
+[data-theme="dark"] .certificate-list span { border-color: #393c34; color: #b0b3a9; }
+[data-theme="dark"] .contact-card { background: linear-gradient(105deg, rgb(31 34 30 / 96%) 0%, rgb(31 34 30 / 90%) 55%, rgb(31 34 30 / 80%) 100%), url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80") center / cover; box-shadow: inset 6px 6px 13px #0f100e, inset -6px -6px 13px #2a2d27; }
+[data-theme="dark"] .contact-details { border-left-color: #3a3d35; }
+[data-theme="dark"] .contact-stamp { border-color: #4d5047; }
+[data-theme="dark"] .site-footer { border-top-color: rgb(236 235 229 / 9%); }
+[data-theme="dark"] .portrait-frame { box-shadow: 0 16px 38px rgb(0 0 0 / 45%); }
+
 @media (max-width: 850px) {
   .nav-links { gap: 20px; }
   .hero-section { min-height: 580px; gap: 10px; }
@@ -189,6 +257,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .brand-name { font-size: 9px; }
   .menu-toggle { display: flex; width: 38px; height: 38px; flex-direction: column; justify-content: center; gap: 5px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light); }
   .menu-toggle span { display: block; width: 17px; height: 1px; background: var(--ink); }
+  .nav-actions { gap: 10px; }
+  [data-theme="dark"] .nav-links { border-color: #2f322b; box-shadow: 7px 8px 18px rgb(0 0 0 / 45%); }
+  [data-theme="dark"] .contact-details { border-top-color: #3a3d35; }
   .nav-links { position: absolute; top: 66px; right: 14px; left: 14px; display: none; align-items: stretch; gap: 0; padding: 11px; border: 1px solid #e4e2dc; border-radius: 14px; background: var(--paper); box-shadow: 7px 8px 18px rgb(57 57 50 / 12%); }
   .nav-links-open { display: flex; flex-direction: column; }
   .nav-links > a:not(.MuiButton-root) { padding: 12px 10px; }
